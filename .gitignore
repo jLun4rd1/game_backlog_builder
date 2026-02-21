@@ -1,0 +1,5 @@
+# Virtual Environment
+.venv/
+
+# Saved .CSV files
+data/*.csv
