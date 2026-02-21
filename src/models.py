@@ -20,6 +20,16 @@ class GameObject(BaseModel):
     interest: int = None
     gameplay_style: GameplayStyle = None
 
+    @property
+    def gameplay_style_time(self) -> float:
+        """Returns the time based on the selected gameplay style."""
+        if self.gameplay_style == GameplayStyle.COMPLETIONIST:
+            return self.completionist
+        elif self.gameplay_style == GameplayStyle.MAIN_EXTRA:
+            return self.main_extra
+        # Defaults to main_story
+        return self.main_story
+
 class MessageType(Enum):
     INTRO = "intro"
     INTEREST = "interest"
