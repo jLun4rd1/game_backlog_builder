@@ -5,7 +5,7 @@ from database import append_game_data_to_csv
 from utils import clean_string, format_message
 
 
-def get_user_interest(game: GameObject):
+def get_user_interest(game: GameObject) -> int:
     clean_interest_message = clean_string(MESSAGE_DICT[MessageType.INTEREST])
     return format_message(clean_interest_message.format(game_name=game.name))
 
