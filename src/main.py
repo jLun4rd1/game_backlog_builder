@@ -7,7 +7,8 @@ from utils import clean_string, format_message
 
 def get_user_interest(game: GameObject) -> int:
     clean_interest_message = clean_string(MESSAGE_DICT[MessageType.INTEREST])
-    return format_message(clean_interest_message.format(game_name=game.name))
+    user_answer = format_message(clean_interest_message.format(game_name=game.name))
+    return int(user_answer)
 
 def get_user_gameplay_style(game: GameObject) -> GameplayStyle:
     clean_gameplay_message = clean_string(MESSAGE_DICT[MessageType.GAMEPLAY_STYLE])
