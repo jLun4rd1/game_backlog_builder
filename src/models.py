@@ -11,24 +11,23 @@ class GameObject(BaseModel):
     name: str
     game_type: str
     game_image_url: str
-    review_score: float
     profile_platforms: list[str]
+    review_score: float
     main_story: float
     main_extra: float
     completionist: float
-    all_styles: float
     interest: int = None
-    gameplay_style: GameplayStyle = None
+    gameplay_style_code: GameplayStyle = None
 
     @property
-    def gameplay_style_time(self) -> float:
-        """Returns the time based on the selected gameplay style."""
-        if self.gameplay_style == GameplayStyle.COMPLETIONIST:
-            return self.completionist
-        elif self.gameplay_style == GameplayStyle.MAIN_EXTRA:
-            return self.main_extra
+    def gameplay_style_string(self) -> str:
+        """Returns the string representation of a gameplay style."""
+        if self.gameplay_style_code == GameplayStyle.COMPLETIONIST:
+            return "completionist"
+        elif self.gameplay_style_code == GameplayStyle.MAIN_EXTRA:
+            return "main_extra"
         # Defaults to main_story
-        return self.main_story
+        return "main_story"
 
 class MessageType(Enum):
     INTRO = "intro"
