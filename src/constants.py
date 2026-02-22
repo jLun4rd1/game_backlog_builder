@@ -1,6 +1,8 @@
+import string
 from models import MessageType
 
 
+# Constant that controls message mapping
 MESSAGE_DICT = {
     MessageType.INTRO: "Tell me, what game would you like to add to your backlog?",
     MessageType.INTEREST: """
@@ -20,3 +22,6 @@ How would you like to play {game_name}? Please input the respective number of yo
 3 - I want to do everything this game has to offer. Going for a completionist run.
 """
 }
+
+# Excel constants
+ALPHABET = string.ascii_uppercase
