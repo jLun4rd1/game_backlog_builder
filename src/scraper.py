@@ -11,12 +11,11 @@ def search_for_game(game: str) -> GameObject | None:
             name=best_match.game_name,
             game_type=best_match.game_type,
             game_image_url=best_match.game_image_url,
-            review_score=best_match.review_score,
             profile_platforms=best_match.profile_platforms,
+            review_score=best_match.review_score,
             main_story=best_match.main_story,
             main_extra=best_match.main_extra,
             completionist=best_match.completionist,
-            all_styles=best_match.all_styles
         )
     # TODO: Classify exceptions with an Enum
     # Couldn't find game -> MISSING_GAME
