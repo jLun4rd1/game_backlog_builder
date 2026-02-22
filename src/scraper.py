@@ -11,7 +11,7 @@ def search_for_game(game: str) -> GameObject | None:
             name=best_match.game_name,
             game_type=best_match.game_type,
             game_image_url=best_match.game_image_url,
-            profile_platforms=best_match.profile_platforms,
+            profile_platforms=", ".join(best_match.profile_platforms),
             review_score=best_match.review_score,
             main_story=best_match.main_story,
             main_extra=best_match.main_extra,

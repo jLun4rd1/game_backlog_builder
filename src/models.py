@@ -11,7 +11,7 @@ class GameObject(BaseModel):
     name: str
     game_type: str
     game_image_url: str
-    profile_platforms: list[str]
+    profile_platforms: str
     review_score: float
     main_story: float
     main_extra: float
