@@ -1,11 +1,13 @@
+import openpyxl
+from openpyxl.worksheet.formula import ArrayFormula
 import pandas as pd
 from models import GameObject
 from constants import ALPHABET
 
 
-def get_full_dataframe(game: GameObject) -> pd.DataFrame:
+def get_current_row_dataframe(game: GameObject, last_row: int) -> pd.DataFrame:
     df = pd.DataFrame([game.model_dump(exclude="gameplay_style_code")])
-    row = len(df) + 1
+    row = last_row + 2 # Length of previous DataFrame + Header Index + Current Index
     df["gameplay_style"] = game.gameplay_style_string
     df["game_image_url"] = get_game_image_url_formula(df)
     df["priority_score"] = get_priority_score_formula(df, row)
@@ -73,10 +75,10 @@ def get_letter_based_column_label(df: pd.DataFrame, column_name: str) -> str:
     """
     return ALPHABET[df.columns.get_loc(column_name)]
 
-def create_dropdown_column_for_gameplay_style(writer: pd.ExcelWriter, gameplay_style_index: int):
+def create_dropdown_column_for_gameplay_style(writer: pd.ExcelWriter, gameplay_style_index: int, last_row: int):
     worksheet = writer.sheets['Backlog']
     worksheet.data_validation(
-        1, gameplay_style_index, 1, gameplay_style_index, # start_row, start_col, end_row, end_col
+        1, gameplay_style_index, last_row + 1, gameplay_style_index, # start_row, start_col, end_row, end_col
         {
             'validate': 'list',
             'source': ['main_story', 'main_extras', 'completionist'],
@@ -86,10 +88,31 @@ def create_dropdown_column_for_gameplay_style(writer: pd.ExcelWriter, gameplay_s
         }
     )
 
+def get_previous_df() -> pd.DataFrame:
+    try:
+        # TODO: implement os.abspath()
+        wb = openpyxl.load_workbook('data/backlog.xlsx', data_only=False)
+        sheet = wb.active
+        data = list(sheet.values)
+        df = pd.DataFrame(data[1:], columns=data[0])
+        df["priority_score"] = df["priority_score"].apply(extract_formula).str.replace("_xlfn.", "")
+    except FileNotFoundError:
+        # TODO: Think of a way to log errors gracefully
+        df = pd.DataFrame()
+    return df
+
+def extract_formula(value):
+    if isinstance(value, ArrayFormula):
+        return f"{value.text}"
+    return value
+
 def turn_game_data_into_excel(game: GameObject):
-    game_row = get_full_dataframe(game)
+    previous_df = get_previous_df()
+    len_previous_df = len(previous_df)
+    game_row = get_current_row_dataframe(game, len_previous_df)
+    full_df = pd.concat([previous_df, game_row], ignore_index=True)
     with pd.ExcelWriter('data/backlog.xlsx', engine='xlsxwriter') as writer:
         # TODO: learn how to deal with alignment, height of cells and header
-        game_row.to_excel(writer, index=False, sheet_name="Backlog")
-        gameplay_style_index = game_row.columns.get_loc("gameplay_style")
-        create_dropdown_column_for_gameplay_style(writer, gameplay_style_index)
+        full_df.to_excel(writer, index=False, sheet_name="Backlog")
+        gameplay_style_index = full_df.columns.get_loc("gameplay_style")
+        create_dropdown_column_for_gameplay_style(writer, gameplay_style_index, len_previous_df)
