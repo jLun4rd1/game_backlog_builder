@@ -5,11 +5,13 @@ from constants import ALPHABET
 
 def get_full_dataframe(game: GameObject) -> pd.DataFrame:
     df = pd.DataFrame([game.model_dump(exclude="gameplay_style_code")])
+    row = len(df) + 1
     df["gameplay_style"] = game.gameplay_style_string
-    df["priority_score"] = get_priority_score_formula(df)
+    df["game_image_url"] = get_game_image_url_formula(df)
+    df["priority_score"] = get_priority_score_formula(df, row)
     return df
 
-def get_priority_score_formula(df: pd.DataFrame) -> str:
+def get_priority_score_formula(df: pd.DataFrame, row: int) -> str:
     """
     Gets priority score for a game, which will be used as sorting parameter
     when deciding what game to play next. This information depends on the chosen
@@ -32,7 +34,6 @@ def get_priority_score_formula(df: pd.DataFrame) -> str:
     if "priority_score" not in df.columns:
         df["priority_score"] = ''
 
-    row = len(df) + 1
     review_score_label = get_letter_based_column_label(df, "review_score")
     interest_label = get_letter_based_column_label(df, "interest")
     gameplay_time_formula = get_gameplay_time_formula(df, row)
@@ -45,6 +46,9 @@ def get_gameplay_time_formula(df: pd.DataFrame, row: int) -> str:
     completionist_label = get_letter_based_column_label(df, "completionist")
     gameplay_style_label = get_letter_based_column_label(df, "gameplay_style")
     return f'SWITCH({gameplay_style_label}{row}, "main_story", {main_story_label}{row}, "main_extra", {main_extra_label}{row}, "completionist", {completionist_label}{row}, 1)'
+
+def get_game_image_url_formula(df: pd.DataFrame) -> str:
+    return f'=IMAGE("{df["game_image_url"][len(df) - 1]}")'
 
 def get_letter_based_column_label(df: pd.DataFrame, column_name: str) -> str:
     """
@@ -85,6 +89,7 @@ def create_dropdown_column_for_gameplay_style(writer: pd.ExcelWriter, gameplay_s
 def turn_game_data_into_excel(game: GameObject):
     game_row = get_full_dataframe(game)
     with pd.ExcelWriter('data/backlog.xlsx', engine='xlsxwriter') as writer:
+        # TODO: learn how to deal with alignment, height of cells and header
         game_row.to_excel(writer, index=False, sheet_name="Backlog")
         gameplay_style_index = game_row.columns.get_loc("gameplay_style")
         create_dropdown_column_for_gameplay_style(writer, gameplay_style_index)
