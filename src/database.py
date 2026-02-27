@@ -1,8 +1,8 @@
 import openpyxl
-from openpyxl.worksheet.formula import ArrayFormula
 import pandas as pd
 from models import GameObject
 from constants import ALPHABET
+from utils import extract_formula_from_openpyxl
 
 
 def get_current_row_dataframe(game: GameObject, last_row: int) -> pd.DataFrame:
@@ -95,16 +95,11 @@ def get_previous_df() -> pd.DataFrame:
         sheet = wb.active
         data = list(sheet.values)
         df = pd.DataFrame(data[1:], columns=data[0])
-        df["priority_score"] = df["priority_score"].apply(extract_formula).str.replace("_xlfn.", "")
+        df["priority_score"] = df["priority_score"].apply(extract_formula_from_openpyxl).str.replace("_xlfn.", "")
     except FileNotFoundError:
         # TODO: Think of a way to log errors gracefully
         df = pd.DataFrame()
     return df
-
-def extract_formula(value):
-    if isinstance(value, ArrayFormula):
-        return f"{value.text}"
-    return value
 
 def turn_game_data_into_excel(game: GameObject):
     previous_df = get_previous_df()
