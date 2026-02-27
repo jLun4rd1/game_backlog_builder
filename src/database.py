@@ -19,7 +19,7 @@ def create_dropdown_column_for_gameplay_style(writer: pd.ExcelWriter, gameplay_s
         1, gameplay_style_index, last_row + 1, gameplay_style_index, # start_row, start_col, end_row, end_col
         {
             'validate': 'list',
-            'source': ['main_story', 'main_extras', 'completionist'],
+            'source': ['main_story', 'main_extra', 'completionist'],
             'input_title': 'Choose style:',
             'input_message': 'Select your playstyle for the score calculation',
             'error_message': 'Please select a style from the list'
