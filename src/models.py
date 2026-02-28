@@ -49,5 +49,7 @@ class InputMessage(BaseModel):
 
 class MessageType(Enum):
     INTRO = "intro"
+    ADD_GAME = "add_game"
     INTEREST = "interest"
     GAMEPLAY_STYLE = "gameplay_style"
+    EXIT = "exit"

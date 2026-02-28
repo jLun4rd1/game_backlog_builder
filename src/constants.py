@@ -12,6 +12,10 @@ MESSAGE_DICT = {
                 "Exit the program"
             ]
         ),
+    MessageType.ADD_GAME:
+        InputMessage(
+            header="What game would you like to add to the backlog?"
+        ),
     MessageType.INTEREST:
         InputMessage(
             header="""
@@ -33,7 +37,11 @@ How much do you want to play it right now? Please input a number from 1 to 4.
                 "I would like to play the main_story and finish some extra content, too.",
                 "I want to do everything this game has to offer. Going for a completionist run."
             ]
-        )
+        ),
+    MessageType.EXIT:
+        InputMessage(
+            header="Exiting the program..."
+        ),
 }
 
 # Excel constants
