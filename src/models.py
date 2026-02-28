@@ -51,6 +51,8 @@ class MessageType(Enum):
     INTRO = "intro"
     ADD_GAME = "add_game"
     SUCCESS = "success"
+    EDIT = "edit"
+    REMOVE = "remove"
     INTEREST = "interest"
     GAMEPLAY_STYLE = "gameplay_style"
     EXIT = "exit"

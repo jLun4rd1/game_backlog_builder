@@ -20,6 +20,14 @@ MESSAGE_DICT = {
         InputMessage(
             header="{game_name} successfully added to the backlog spreadsheet!"
         ),
+    MessageType.EDIT:
+        InputMessage(
+            header="Edit the current backlog spreadsheet"
+        ),
+    MessageType.REMOVE:
+        InputMessage(
+            header="Remove a game from the backlog"
+        ),
     MessageType.INTEREST:
         InputMessage(
             header="""
@@ -50,3 +58,4 @@ How much do you want to play it right now? Please input a number from 1 to 4.
 
 # Excel constants
 ALPHABET = string.ascii_uppercase
+MAX_OPTIONS_FOR_INTRO = 4

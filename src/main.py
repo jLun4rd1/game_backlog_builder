@@ -1,5 +1,6 @@
-from constants import MESSAGE_DICT
-from models import MessageType
+import pandas as pd
+from constants import MESSAGE_DICT, MAX_OPTIONS_FOR_INTRO
+from models import MessageType, InputMessage
 from scraper import search_for_game
 from processor import set_user_preferences
 from database import add_game_to_backlog, get_previous_df
@@ -19,17 +20,34 @@ def handle_exit_program():
     exit = MESSAGE_DICT[MessageType.EXIT]
     print(format_message(exit.message))
 
+def handle_has_previous_df(intro: InputMessage):
+    if intro.n_options == MAX_OPTIONS_FOR_INTRO:
+        return
+    exit_message = intro.options.pop()
+    edit = MESSAGE_DICT[MessageType.EDIT]
+    remove = MESSAGE_DICT[MessageType.REMOVE]
+    intro.options.append(edit.message)
+    intro.options.append(remove.message)
+    intro.options.append(exit_message)
+
 def main():
     exit_program = False
     previous_df = get_previous_df()
     while not exit_program:
         intro = MESSAGE_DICT[MessageType.INTRO]
+        if not previous_df.empty:
+            handle_has_previous_df(intro)
+
         user_choice = input(format_message(intro.message))
         if not user_choice or not is_valid_digit(user_choice, intro.n_options):
             # TODO: Handle this better
             print("Sorry, I didn't understand you well :(")
         elif int(user_choice) == 1:
             handle_add_game(previous_df)
+        elif int(user_choice) == 2 and intro.n_options == MAX_OPTIONS_FOR_INTRO:
+            pass
+        elif int(user_choice) == 3 and intro.n_options == MAX_OPTIONS_FOR_INTRO:
+            pass
         else:
             exit_program = True
             handle_exit_program()
