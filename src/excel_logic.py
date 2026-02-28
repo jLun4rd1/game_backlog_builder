@@ -11,7 +11,7 @@ def get_priority_score_formula(df: pd.DataFrame, row: int) -> str:
     Score = Review * (5 - Interest) / log10(TimeToBeat + 1)
 
     Review: Community Review Score
-    Interest: Your interest according to constants.MESSAGE_DICT[MessageType.INTEREST]
+    Interest: Your interest according to constants.MESSAGE_DICT[MessageContentType.INTEREST][MessageType.INPUT]
     TimeToBeat: Time to beat in hours
 
     We subtract your choice for interest from 5 to get a higher multiplier for lower

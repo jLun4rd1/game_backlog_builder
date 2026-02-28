@@ -29,7 +29,22 @@ class GameObject(BaseModel):
         # Defaults to main_story
         return "main_story"
 
-class InputMessage(BaseModel):
+class MessageContentType(Enum):
+    INTRO = "intro"
+    ADD_GAME = "add_game"
+    SUCCESS = "success"
+    EDIT = "edit"
+    REMOVE = "remove"
+    INTEREST = "interest"
+    GAMEPLAY_STYLE = "gameplay_style"
+    EXIT = "exit"
+
+class MessageType(Enum):
+    INPUT = "input"
+    TEXT = "text"
+    OPTION = "option"
+
+class Message(BaseModel):
     header: str
     options: list[str] = None
 
@@ -46,13 +61,3 @@ class InputMessage(BaseModel):
         for i, opt in enumerate(self.options, start=1):
             formatted_options.append(f"{i} - {opt}")
         return self.header.strip() + 2 * "\n" + "\n".join(formatted_options)
-
-class MessageType(Enum):
-    INTRO = "intro"
-    ADD_GAME = "add_game"
-    SUCCESS = "success"
-    EDIT = "edit"
-    REMOVE = "remove"
-    INTEREST = "interest"
-    GAMEPLAY_STYLE = "gameplay_style"
-    EXIT = "exit"
