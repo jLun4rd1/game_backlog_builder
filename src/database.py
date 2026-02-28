@@ -46,7 +46,7 @@ def save_df_as_excel(df: pd.DataFrame, len_previous_df: int):
         gameplay_style_index = df.columns.get_loc("gameplay_style")
         create_dropdown_column_for_gameplay_style(writer, gameplay_style_index, len_previous_df)
 
-def turn_game_data_into_excel(game: GameObject, previous_df: pd.DataFrame):
+def add_game_to_backlog(game: GameObject, previous_df: pd.DataFrame):
     previous_df_length = len(previous_df)
     game_row = get_current_row_dataframe(game, previous_df_length)
     full_df = pd.concat([previous_df, game_row], ignore_index=True)
