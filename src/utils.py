@@ -12,3 +12,6 @@ def extract_formula_from_openpyxl(value):
     if isinstance(value, ArrayFormula):
         return f"{value.text}"
     return value
+
+def is_valid_digit(user_input: str, n_options: int):
+    return user_input.isdigit() and 0 <= int(user_input) <= n_options
