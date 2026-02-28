@@ -29,6 +29,21 @@ class GameObject(BaseModel):
         # Defaults to main_story
         return "main_story"
 
+class InputMessage(BaseModel):
+    header: str
+    options: list[str] = None
+
+    @property
+    def n_options(self) -> int:
+        return len(self.options)
+
+    @property
+    def message(self) -> str:
+        formatted_options = []
+        for i, opt in enumerate(self.options, start=1):
+            formatted_options.append(f"{i} - {opt}")
+        return self.header + 2 * "\n" + "\n".join(formatted_options)
+
 class MessageType(Enum):
     INTRO = "intro"
     INTEREST = "interest"
