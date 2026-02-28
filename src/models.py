@@ -39,10 +39,13 @@ class InputMessage(BaseModel):
 
     @property
     def message(self) -> str:
+        if not self.options:
+            return self.header.strip()
+
         formatted_options = []
         for i, opt in enumerate(self.options, start=1):
             formatted_options.append(f"{i} - {opt}")
-        return self.header + 2 * "\n" + "\n".join(formatted_options)
+        return self.header.strip() + 2 * "\n" + "\n".join(formatted_options)
 
 class MessageType(Enum):
     INTRO = "intro"
