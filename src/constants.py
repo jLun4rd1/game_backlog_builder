@@ -16,6 +16,10 @@ MESSAGE_DICT = {
         InputMessage(
             header="What game would you like to add to the backlog?"
         ),
+    MessageType.SUCCESS:
+        InputMessage(
+            header="{game_name} successfully added to the backlog spreadsheet!"
+        ),
     MessageType.INTEREST:
         InputMessage(
             header="""

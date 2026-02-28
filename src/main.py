@@ -12,6 +12,8 @@ def handle_add_game():
     game_object = search_for_game(game_input)
     set_user_preferences(game_object)
     turn_game_data_into_excel(game_object)
+    success = MESSAGE_DICT[MessageType.SUCCESS]
+    print(format_message(success.message.format(game_name=game_object.name)))
 
 def handle_exit_program():
     exit = MESSAGE_DICT[MessageType.EXIT]
