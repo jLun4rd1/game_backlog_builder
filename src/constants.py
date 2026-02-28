@@ -6,7 +6,7 @@ from models import MessageType, InputMessage
 MESSAGE_DICT = {
     MessageType.INTRO:
         InputMessage(
-            header="Tell me, what game would you like to do?",
+            header="Tell me, what would you like to do?",
             options=[
                 "Add a game to the backlog",
                 "Exit the program"
