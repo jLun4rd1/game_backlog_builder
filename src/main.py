@@ -32,8 +32,8 @@ def handle_has_previous_df(intro: Message):
 
 def main():
     exit_program = False
-    previous_df = get_previous_df()
     while not exit_program:
+        previous_df = get_previous_df()
         intro = MESSAGE_DICT[MessageContentType.INTRO][MessageType.INPUT]
         if not previous_df.empty:
             handle_has_previous_df(intro)
