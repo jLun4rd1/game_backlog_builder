@@ -38,7 +38,15 @@ MESSAGE_DICT = {
             MessageType.OPTION:
                 Message(
                     header="Remove a game from the backlog"
-                )
+                ),
+            MessageType.INPUT:
+                Message(
+                    header="What game would you like to remove?"
+                ),
+            MessageType.SUCCESS:
+                Message(
+                    header="{game_name} successfully removed from the backlog spreadsheet!"
+                ),
         },
     MessageContentType.INTEREST:
         {

@@ -51,3 +51,8 @@ def add_game_to_backlog(game: GameObject, previous_df: pd.DataFrame):
     game_row = get_current_row_dataframe(game, previous_df_length)
     full_df = pd.concat([previous_df, game_row], ignore_index=True)
     save_df_as_excel(full_df, previous_df_length)
+
+def remove_game_from_backlog(previous_df: pd.DataFrame, index: int):
+    previous_df.drop([index - 1], inplace=True)
+    # Length has to be corrected after dropping a row
+    save_df_as_excel(previous_df, len(previous_df) - 1)
