@@ -13,7 +13,7 @@ def handle_add_game(previous_df: pd.DataFrame):
     game_object = search_for_game(game_input)
     set_user_preferences(game_object)
     add_game_to_backlog(game_object, previous_df)
-    success = MESSAGE_DICT[MessageContentType.SUCCESS][MessageType.TEXT]
+    success = MESSAGE_DICT[MessageContentType.ADD_GAME][MessageType.SUCCESS]
     print(format_message(success.message.format(game_name=game_object.name)))
 
 def handle_exit_program():

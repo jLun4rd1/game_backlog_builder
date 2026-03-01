@@ -32,7 +32,6 @@ class GameObject(BaseModel):
 class MessageContentType(Enum):
     INTRO = "intro"
     ADD_GAME = "add_game"
-    SUCCESS = "success"
     EDIT = "edit"
     REMOVE = "remove"
     INTEREST = "interest"
@@ -44,6 +43,7 @@ class MessageType(Enum):
     INPUT = "input"
     TEXT = "text"
     OPTION = "option"
+    SUCCESS = "success"
 
 class Message(BaseModel):
     header: str

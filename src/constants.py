@@ -20,14 +20,11 @@ MESSAGE_DICT = {
             MessageType.INPUT:
                 Message(
                     header="What game would you like to add to the backlog?"
-                )
-        },
-    MessageContentType.SUCCESS:
-        {
-            MessageType.TEXT:
+                ),
+            MessageType.SUCCESS:
                 Message(
                     header="{game_name} successfully added to the backlog spreadsheet!"
-                )
+                ),
         },
     MessageContentType.EDIT:
         {
