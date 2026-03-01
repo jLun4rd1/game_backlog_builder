@@ -72,6 +72,13 @@ How much do you want to play it right now? Please input a number from 1 to 4.
                     ]
                 ),
         },
+    MessageContentType.DISPLAY:
+        {
+          MessageType.TEXT:
+                Message(
+                    header="Take a look at your backlog right now"
+                ),
+        },
     MessageContentType.EXIT:
         {
             MessageType.TEXT:

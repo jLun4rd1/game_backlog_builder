@@ -37,6 +37,7 @@ class MessageContentType(Enum):
     REMOVE = "remove"
     INTEREST = "interest"
     GAMEPLAY_STYLE = "gameplay_style"
+    DISPLAY = "display"
     EXIT = "exit"
 
 class MessageType(Enum):

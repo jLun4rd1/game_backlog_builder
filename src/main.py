@@ -4,7 +4,7 @@ from models import MessageContentType, MessageType, Message
 from scraper import search_for_game
 from processor import set_user_preferences
 from database import add_game_to_backlog, get_previous_df
-from utils import format_message, is_valid_digit
+from utils import format_message, is_valid_digit, display_dataframe
 
 
 def handle_add_game(previous_df: pd.DataFrame):
