@@ -1,5 +1,5 @@
 import pandas as pd
-from constants import MESSAGE_DICT, MAX_OPTIONS_FOR_INTRO
+from constants import MESSAGE_DICT, MAX_OPTIONS_FOR_INTRO, COLUMNS_TO_DISPLAY
 from models import MessageContentType, MessageType, Message
 from scraper import search_for_game
 from processor import set_user_preferences
@@ -31,7 +31,7 @@ def handle_has_previous_df(intro: Message):
     intro.options.append(exit_message)
 
 def handle_remove_game(previous_df: pd.DataFrame):
-    display_dataframe(previous_df.iloc[:, [0, 4, 5, 6, 7, 8, 9]])
+    display_dataframe(previous_df[COLUMNS_TO_DISPLAY])
 
     remove = MESSAGE_DICT[MessageContentType.REMOVE][MessageType.INPUT]
     remove.header += f"\nInput a number from 1 to {len(previous_df)}"

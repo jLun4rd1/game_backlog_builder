@@ -95,4 +95,9 @@ How much do you want to play it right now? Please input a number from 1 to 4.
 
 # Excel constants
 ALPHABET = string.ascii_uppercase
+
+# Input constants
 MAX_OPTIONS_FOR_INTRO = 4
+
+# DataFrame constants
+COLUMNS_TO_DISPLAY = ["name", "review_score", "main_story", "main_extra", "completionist", "interest", "gameplay_style"]
