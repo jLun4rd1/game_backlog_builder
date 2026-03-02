@@ -52,7 +52,17 @@ def add_game_to_backlog(game: GameObject, previous_df: pd.DataFrame):
     full_df = pd.concat([previous_df, game_row], ignore_index=True)
     save_df_as_excel(full_df, previous_df_length)
 
+def change_priority_column(df: pd.DataFrame, base_index: int):
+    df.loc[base_index:, 'priority_score'] = df.loc[base_index:, 'priority_score'].str.replace(
+        r"(?<=[A-Z])\d+", 
+        lambda m: str(int(m.group(0)) - 1), 
+        regex=True
+    )
+
 def remove_game_from_backlog(previous_df: pd.DataFrame, index: int):
-    previous_df.drop([index - 1], inplace=True)
+    if index < len(previous_df):
+        change_priority_column(previous_df, index)
+
+    previous_df.drop([index], inplace=True)
     # Length has to be corrected after dropping a row
     save_df_as_excel(previous_df, len(previous_df) - 1)
