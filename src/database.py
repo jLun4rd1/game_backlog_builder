@@ -1,8 +1,9 @@
 import openpyxl
 import pandas as pd
-from models import GameObject
+from models import GameObject, GameplayStyle
 from utils import extract_formula_from_openpyxl
 from excel_logic import get_game_image_url_formula, get_priority_score_formula
+from processor import get_user_interest, get_user_gameplay_style
 
 
 def get_current_row_dataframe(game: GameObject, last_row: int) -> pd.DataFrame:
@@ -66,3 +67,13 @@ def remove_game_from_backlog(previous_df: pd.DataFrame, index: int):
     previous_df.drop([index], inplace=True)
     # Length has to be corrected after dropping a row
     save_df_as_excel(previous_df, len(previous_df) - 1)
+
+def edit_game_in_backlog(previous_df: pd.DataFrame, index: int):
+    game = GameObject(**previous_df.iloc[index])
+    interest = get_user_interest(game.name)
+    previous_df.loc[index, "interest"] = interest
+
+    gameplay_style = get_user_gameplay_style(game.name)
+    game.gameplay_style_code = GameplayStyle(int(gameplay_style))
+    previous_df.loc[index, "gameplay_style"] = game.gameplay_style_string
+    save_df_as_excel(previous_df, len(previous_df))

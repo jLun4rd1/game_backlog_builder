@@ -3,7 +3,7 @@ from constants import MESSAGE_DICT, MAX_OPTIONS_FOR_INTRO, COLUMNS_TO_DISPLAY
 from models import MessageContentType, MessageType, Message
 from scraper import search_for_game
 from processor import set_user_preferences
-from database import add_game_to_backlog, get_previous_df, remove_game_from_backlog
+from database import add_game_to_backlog, get_previous_df, remove_game_from_backlog, edit_game_in_backlog
 from utils import format_message, is_valid_digit, display_dataframe
 
 
@@ -46,6 +46,21 @@ def handle_remove_game(previous_df: pd.DataFrame):
     success = MESSAGE_DICT[MessageContentType.REMOVE][MessageType.SUCCESS]
     print(format_message(success.message.format(game_name=game_name)))
 
+def handle_edit_game(previous_df: pd.DataFrame):
+    display_dataframe(previous_df[COLUMNS_TO_DISPLAY])
+
+    edit = MESSAGE_DICT[MessageContentType.EDIT][MessageType.INPUT]
+    edit.header += f"\nInput a number from 1 to {len(previous_df)}"
+    edit.options = previous_df["name"].values
+    game_index = input(format_message(edit.message))
+    if not game_index or not is_valid_digit(game_index, edit.n_options):
+        # TODO: Handle this better
+        print("Sorry, I didn't understand you well")
+    game_index = int(game_index) - 1
+    edit_game_in_backlog(previous_df, game_index)
+    success = MESSAGE_DICT[MessageContentType.EDIT][MessageType.SUCCESS]
+    print(format_message(success.message.format))
+
 def main():
     exit_program = False
     while not exit_program:
@@ -61,7 +76,7 @@ def main():
         elif int(user_choice) == 1:
             handle_add_game(previous_df)
         elif int(user_choice) == 2 and intro.n_options == MAX_OPTIONS_FOR_INTRO:
-            pass
+            handle_edit_game(previous_df)
         elif int(user_choice) == 3 and intro.n_options == MAX_OPTIONS_FOR_INTRO:
             handle_remove_game(previous_df)
         else:

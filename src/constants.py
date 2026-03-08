@@ -31,6 +31,14 @@ MESSAGE_DICT = {
             MessageType.OPTION:
                 Message(
                     header="Edit the current backlog spreadsheet"
+                ),
+            MessageType.INPUT:
+                Message(
+                    header="What game would you like to edit?"
+                ),
+            MessageType.SUCCESS:
+                Message(
+                    header="{game_name} successfully edited!"
                 )
         },
     MessageContentType.REMOVE:
