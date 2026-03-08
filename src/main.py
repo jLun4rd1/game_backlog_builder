@@ -33,7 +33,7 @@ def handle_has_previous_df(intro: Message):
 def handle_remove_game(previous_df: pd.DataFrame):
     display_dataframe(previous_df[COLUMNS_TO_DISPLAY])
 
-    remove = MESSAGE_DICT[MessageContentType.REMOVE][MessageType.INPUT]
+    remove = MESSAGE_DICT[MessageContentType.REMOVE][MessageType.INPUT].model_copy()
     remove.header += f"\nInput a number from 1 to {len(previous_df)}"
     remove.options = previous_df["name"].values
     game_index = input(format_message(remove.message))
@@ -49,7 +49,7 @@ def handle_remove_game(previous_df: pd.DataFrame):
 def handle_edit_game(previous_df: pd.DataFrame):
     display_dataframe(previous_df[COLUMNS_TO_DISPLAY])
 
-    edit = MESSAGE_DICT[MessageContentType.EDIT][MessageType.INPUT]
+    edit = MESSAGE_DICT[MessageContentType.EDIT][MessageType.INPUT].model_copy()
     edit.header += f"\nInput a number from 1 to {len(previous_df)}"
     edit.options = previous_df["name"].values
     game_index = input(format_message(edit.message))
