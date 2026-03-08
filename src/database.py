@@ -1,5 +1,6 @@
 import openpyxl
 import pandas as pd
+from constants import BACKLOG_FILE_PATH
 from models import GameObject, GameplayStyle
 from utils import extract_formula_from_openpyxl
 from excel_logic import get_game_image_url_formula, get_priority_score_formula
@@ -30,7 +31,7 @@ def create_dropdown_column_for_gameplay_style(writer: pd.ExcelWriter, gameplay_s
 def get_previous_df() -> pd.DataFrame:
     try:
         # TODO: implement os.abspath()
-        wb = openpyxl.load_workbook('data/backlog.xlsx', data_only=False)
+        wb = openpyxl.load_workbook(BACKLOG_FILE_PATH, data_only=False)
         sheet = wb.active
         data = list(sheet.values)
         df = pd.DataFrame(data[1:], columns=data[0])
@@ -41,7 +42,7 @@ def get_previous_df() -> pd.DataFrame:
     return df
 
 def save_df_as_excel(df: pd.DataFrame, len_previous_df: int):
-    with pd.ExcelWriter('data/backlog.xlsx', engine='xlsxwriter') as writer:
+    with pd.ExcelWriter(BACKLOG_FILE_PATH, engine='xlsxwriter') as writer:
         # TODO: learn how to deal with alignment, height of cells and header
         df.to_excel(writer, index=False, sheet_name="Backlog")
         gameplay_style_index = df.columns.get_loc("gameplay_style")

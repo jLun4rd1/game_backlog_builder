@@ -1,3 +1,4 @@
+import os
 import string
 from models import MessageContentType, MessageType, Message
 
@@ -109,3 +110,8 @@ MAX_OPTIONS_FOR_INTRO = 4
 
 # DataFrame constants
 COLUMNS_TO_DISPLAY = ["name", "review_score", "main_story", "main_extra", "completionist", "interest", "gameplay_style"]
+
+# File Path Constants
+SCRIPT_ABSOLUTE_PATH = os.path.dirname(os.path.abspath(__file__))
+BACKLOG_FILE_RELATIVE_PATH = '../data/backlog.xlsx'
+BACKLOG_FILE_PATH = os.path.join(SCRIPT_ABSOLUTE_PATH, BACKLOG_FILE_RELATIVE_PATH)
