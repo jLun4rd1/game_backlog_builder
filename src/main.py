@@ -57,9 +57,10 @@ def handle_edit_game(previous_df: pd.DataFrame):
         # TODO: Handle this better
         print("Sorry, I didn't understand you well")
     game_index = int(game_index) - 1
+    game_name = previous_df["name"][game_index]
     edit_game_in_backlog(previous_df, game_index)
     success = MESSAGE_DICT[MessageContentType.EDIT][MessageType.SUCCESS]
-    print(format_message(success.message.format))
+    print(format_message(success.message.format(game_name=game_name)))
 
 def main():
     exit_program = False
